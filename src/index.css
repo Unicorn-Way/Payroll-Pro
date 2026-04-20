@@ -1,0 +1,67 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  
+  --color-brand-primary: var(--text-primary);
+  --color-brand-secondary: #022c22;
+  --color-accent: var(--primary-green);
+  --color-success: #10b981;
+  --color-warning: #f59e0b;
+  --color-danger: #ef4444;
+  --color-background: var(--bg-main);
+  
+  --color-emerald-active: var(--primary-green-active);
+}
+
+@layer base {
+  :root {
+    --bg-main: #f8fafc;
+    --bg-surface: #ffffff;
+    --text-primary: #064e3b;
+    --text-secondary: #64748b;
+    --border-subtle: #e2e8f0;
+    --primary-green: #10b981;
+    --primary-green-active: #059669;
+    --card-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  }
+
+  .dark {
+    --bg-main: #0b0f14;
+    --bg-surface: #1f2933;
+    --text-primary: #f9fafb;
+    --text-secondary: #9ca3af;
+    --border-subtle: #2d3748;
+    --primary-green: #34d399; /* Brighter Emerald 400 */
+    --primary-green-active: #10b981;
+    --card-shadow: none;
+  }
+
+  body {
+    @apply bg-background text-brand-primary font-sans antialiased selection:bg-emerald-100 selection:text-emerald-900 transition-colors duration-200;
+  }
+}
+
+@layer components {
+  .dashboard-card {
+    @apply bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-xl transition-all duration-200;
+    box-shadow: var(--card-shadow);
+  }
+  
+  .status-badge {
+    @apply px-2.5 py-0.5 bg-emerald-500/10 text-emerald-500 text-[10px] font-bold rounded uppercase tracking-wider border border-emerald-500/20 transition-colors duration-200;
+  }
+
+  .btn-primary {
+    @apply py-2.5 px-4 bg-accent hover:bg-emerald-active text-white font-semibold rounded-lg shadow-sm transition-all active:scale-[0.98] flex items-center justify-center gap-2;
+  }
+
+  .btn-secondary {
+    @apply py-2.5 px-4 bg-[var(--bg-surface)] hover:bg-[var(--bg-main)] text-[var(--text-secondary)] border border-[var(--border-subtle)] font-semibold rounded-lg transition-all active:scale-[0.98] flex items-center justify-center gap-2;
+  }
+
+  .dropdown-item {
+    @apply w-full flex items-center gap-2 px-3 py-2 text-sm text-[var(--text-secondary)] hover:text-emerald-500 hover:bg-emerald-500/10 rounded-md transition-colors text-left;
+  }
+}
